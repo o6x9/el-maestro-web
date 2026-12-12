@@ -140,7 +140,6 @@
     .do-shake { animation: arenaShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
     .shockwave-ring { animation: shockwaveExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     .heart-beat { animation: heartPulse 1.6s ease-in-out infinite; }
-    .animate-shockwave { animation: shockwaveRing 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     /* Reveal on scroll */
     .reveal-up {
@@ -166,163 +165,114 @@
     <defs>
       <!-- 1. heartMeatoven.png: Coral-Orange Heart (#E56B45) with thick black outline & 5 white clover/cloud markings -->
       <symbol id="sprite-heart-meatoven" viewBox="0 0 140 130">
-        <!-- Main Coral Heart Body -->
         <path d="M70 116 C64 111 16 79 16 44 C16 24 31 12 48 12 C59 12 66 18 70 25 C74 18 81 12 92 12 C109 12 124 24 124 44 C124 79 76 111 70 116 Z" fill="#E56B45"/>
-        <!-- Top-Left White Cloud Marking -->
         <path d="M23 33 C28 21 41 15 51 16 C55 21 53 29 46 31 C42 32 39 36 33 38 C27 39 22 36 23 33 Z" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.5"/>
-        <!-- Top-Right White Cloud Marking -->
         <path d="M117 33 C112 21 99 15 89 16 C85 21 87 29 94 31 C98 32 101 36 107 38 C113 39 118 36 117 33 Z" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.5"/>
-        <!-- Mid-Left White Cloud Marking -->
         <path d="M20 58 C26 54 34 57 36 63 C41 66 42 74 37 79 C32 75 24 66 20 58 Z" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.5"/>
-        <!-- Mid-Right White Cloud Marking -->
         <path d="M120 58 C114 54 106 57 104 63 C99 66 98 74 103 79 C108 75 116 66 120 58 Z" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.5"/>
-        <!-- Bottom Tip White Marking -->
         <path d="M58 105 C62 99 67 99 70 102 C73 99 78 99 82 105 L70 114 Z" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.5"/>
-        <!-- Center 4-Leaf White Clover -->
         <path d="M70 43 C76 43 80 48 78 53 C84 51 89 55 89 61 C89 67 84 71 78 69 C80 74 76 79 70 79 C64 79 60 74 62 69 C56 71 51 67 51 61 C51 55 56 51 62 53 C60 48 64 43 70 43 Z" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.8" stroke-linejoin="round"/>
-        <!-- Bold Outer Black Ink Outline -->
         <path d="M70 116 C64 111 16 79 16 44 C16 24 31 12 48 12 C59 12 66 18 70 25 C74 18 81 12 92 12 C109 12 124 24 124 44 C124 79 76 111 70 116 Z" fill="none" stroke="#0B0B0B" stroke-width="8.5" stroke-linejoin="round"/>
       </symbol>
 
-      <!-- 2. Eighth Note Ability Base Shape (Used for NoteProjectile1 Green, DoubleJump2 Yellow, Dash4 Grey) -->
+      <!-- 2. Eighth Note Ability Base Shape -->
       <symbol id="sprite-eighth-note-shape" viewBox="0 0 100 120">
-        <!-- Fill color inherited via currentColor -->
         <path d="M52 16 L52 84 C47 80 39 79 31 82 C20 86 15 96 19 104 C23 112 35 114 46 110 C55 106 60 99 60 91 L60 36 C68 41 75 48 78 56 C80 61 87 59 86 53 C83 40 72 29 60 22 L60 16 C60 12 52 12 52 16 Z" fill="currentColor" stroke="#0A0A0A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Subtle inner shading crescent on notehead -->
         <path d="M27 99 C24 94 27 88 34 86 C30 90 29 95 32 101 Z" fill="#000000" opacity="0.22"/>
       </symbol>
 
-      <!-- 3. Meatoven_source_cleaned_cuffs_filled.png: Protagonist "El Maestro" Hand-Drawn Cartoon Conductor -->
+      <!-- 3. Van Meatoven Hand-Drawn Cartoon Conductor -->
       <symbol id="sprite-protagonist-maestro" viewBox="0 0 260 440">
-        <!-- Back Coat Tail -->
         <path d="M84 210 C60 245 48 295 54 338 L78 332 L95 245 Z" fill="#18181A" stroke="#090909" stroke-width="6.5" stroke-linejoin="round"/>
-        <!-- Left Leg & Shoe -->
         <path d="M82 232 L72 385 L108 385 L118 275" fill="#353538" stroke="#090909" stroke-width="6.5" stroke-linejoin="round"/>
         <path d="M68 382 C54 388 48 402 52 414 C62 422 96 420 108 410 L108 384 Z" fill="#171719" stroke="#090909" stroke-width="6.5" stroke-linejoin="round"/>
-        <!-- Right Leg & Shoe -->
         <path d="M118 232 L124 380 L158 380 L158 232 Z" fill="#353538" stroke="#090909" stroke-width="6.5" stroke-linejoin="round"/>
         <path d="M122 378 L122 404 C138 412 178 412 192 402 C196 390 184 378 164 376 Z" fill="#171719" stroke="#090909" stroke-width="6.5" stroke-linejoin="round"/>
-        <!-- White Dress Shirt & Collar -->
         <path d="M94 134 L138 134 L148 228 L92 228 Z" fill="#FFFFFF" stroke="#090909" stroke-width="6" stroke-linejoin="round"/>
         <line x1="118" y1="150" x2="118" y2="225" stroke="#090909" stroke-width="3"/>
-        <!-- Black Bow Tie -->
         <path d="M104 143 L118 150 L104 157 Z M132 143 L118 150 L132 157 Z" fill="#171719" stroke="#090909" stroke-width="4.5" stroke-linejoin="round"/>
         <circle cx="118" cy="150" r="4" fill="#171719"/>
-        <!-- Raised Left Arm (Open Conducting Hand) -->
         <path d="M148 154 L194 186 L224 156 L238 172 L198 214 L152 184" fill="#18181A" stroke="#090909" stroke-width="6.5" stroke-linejoin="round"/>
-        <!-- White Cuff on Left Sleeve -->
         <path d="M214 164 L228 178 L235 170 L221 156 Z" fill="#FFFFFF" stroke="#090909" stroke-width="4.5"/>
-        <!-- Open Left Hand -->
         <path d="M225 162 C222 148 226 135 233 136 C238 137 238 148 237 153 L252 135 C256 132 261 136 257 142 L245 156 L262 144 C266 141 270 146 265 151 L248 164 L263 156 C267 154 270 159 265 163 L244 176 C236 180 228 174 225 162 Z" fill="#F2DEC8" stroke="#090909" stroke-width="5.5" stroke-linejoin="round"/>
-        <!-- Tuxedo Jacket Torso -->
         <path d="M84 138 L104 134 L118 176 L132 134 L154 140 L164 236 L142 242 L136 218 L100 218 L92 240 L74 234 Z" fill="#18181A" stroke="#090909" stroke-width="6.5" stroke-linejoin="round"/>
-        <!-- Wooden Conductor's Baton -->
         <line x1="126" y1="202" x2="232" y2="96" stroke="#090909" stroke-width="7.5" stroke-linecap="round"/>
         <line x1="126" y1="202" x2="232" y2="96" stroke="#C7BA9E" stroke-width="3.5" stroke-linecap="round"/>
         <line x1="124" y1="204" x2="146" y2="182" stroke="#B68049" stroke-width="6.5" stroke-linecap="round"/>
-        <!-- Front Right Arm & White Cuff -->
         <path d="M78 148 L52 204 L98 214 L106 196 L76 190 L92 162" fill="#18181A" stroke="#090909" stroke-width="6.5" stroke-linejoin="round"/>
         <rect x="96" y="193" width="10" height="22" rx="2" transform="rotate(14 96 193)" fill="#FFFFFF" stroke="#090909" stroke-width="4.5"/>
-        <!-- Right Hand Holding Baton -->
         <path d="M104 192 C112 182 128 180 138 188 C144 193 140 202 132 200 C136 205 132 212 124 209 C126 214 120 219 113 215 L102 210 Z" fill="#F2DEC8" stroke="#090909" stroke-width="5.5" stroke-linejoin="round"/>
-        <!-- Head & Ear -->
         <path d="M68 92 C68 62 92 44 122 44 C150 44 166 64 164 94 C162 122 142 136 116 136 C96 136 82 126 76 114 C64 118 54 110 54 98 C54 88 62 84 68 92 Z" fill="#F2DEC8" stroke="#090909" stroke-width="6.5" stroke-linejoin="round"/>
-        <!-- Pie-Cut Retro Cartoon Eyes -->
         <path d="M114 76 C108 76 105 83 105 91 C105 99 109 105 115 105 C120 105 123 100 123 93 L116 90 L123 86 C122 80 119 76 114 76 Z" fill="#0B0B0B"/>
         <path d="M142 75 C136 75 133 82 133 90 C133 98 137 104 143 104 C148 104 151 99 151 92 L144 89 L151 85 C150 79 147 75 142 75 Z" fill="#0B0B0B"/>
-        <!-- Expressive Eyebrows, Nose & Confident Smirk -->
         <path d="M102 71 L119 75 M133 74 L149 69" stroke="#0B0B0B" stroke-width="4.5" stroke-linecap="round"/>
         <path d="M132 98 C142 97 146 103 138 107 C134 108 130 107 128 105" fill="none" stroke="#0B0B0B" stroke-width="4.5" stroke-linecap="round"/>
         <path d="M101 112 C110 121 124 123 134 119" fill="none" stroke="#0B0B0B" stroke-width="5" stroke-linecap="round"/>
-        <!-- Spiky Black Maestro Hair -->
         <path d="M68 90 C62 78 50 76 42 82 C46 68 38 56 28 54 C42 44 46 32 44 20 C58 26 72 22 86 14 C104 6 124 2 140 2 C136 12 136 18 142 22 C158 18 174 22 186 30 C176 36 174 42 180 48 C190 50 198 56 202 64 C188 66 180 72 176 80 C168 68 158 60 148 56 L138 68 L130 52 L114 66 L106 50 C92 58 84 72 82 88 C76 84 70 86 68 90 Z" fill="#151718" stroke="#090909" stroke-width="6.5" stroke-linejoin="round"/>
       </symbol>
 
-      <!-- 4. boss1.png: Forest Guardian (Mossy Seafoam Green #4FD190, Teal #338A91, Striped Wood Mask, Antlers) -->
+      <!-- 4. boss1.png: Forest Guardian -->
       <symbol id="sprite-boss1-forest" viewBox="0 0 260 320">
-        <!-- Dark Brown Stag Antlers -->
         <path d="M116 64 C98 44 86 24 88 8 M98 42 C84 36 74 26 74 16 M106 52 C92 52 80 48 74 40" fill="none" stroke="#2D221B" stroke-width="7" stroke-linecap="round"/>
         <path d="M164 64 C182 44 196 24 194 10 M182 42 C196 36 208 26 208 16 M174 52 C190 52 202 48 210 38" fill="none" stroke="#2D221B" stroke-width="7" stroke-linecap="round"/>
-        <!-- Swirling Teal Lower Root/Mist Base & Long Arms -->
         <path d="M84 104 C56 122 44 156 54 186 L82 226 C72 238 72 254 84 262 M94 226 C92 242 98 256 108 258" fill="none" stroke="#338A91" stroke-width="14" stroke-linecap="round"/>
         <path d="M84 104 C56 122 44 156 54 186 L82 226" fill="none" stroke="#0B0B0B" stroke-width="4" stroke-linecap="round"/>
         <path d="M174 176 L208 206 C218 218 216 238 202 246 M198 208 C206 222 202 238 190 242" fill="none" stroke="#338A91" stroke-width="14" stroke-linecap="round"/>
-        <!-- Teal Base Skirt -->
         <path d="M92 204 C74 228 36 240 16 254 C30 278 72 284 104 282 C122 306 164 308 184 282 C208 268 234 268 248 276 C234 252 204 246 182 238 L168 202 Z" fill="#338A91" stroke="#0B0B0B" stroke-width="5.5" stroke-linejoin="round"/>
-        <!-- Mossy Seafoam-Green Torso Foliage -->
         <path d="M108 58 C88 74 86 104 70 122 C86 128 96 144 88 168 C94 188 106 208 134 212 C162 212 180 194 178 168 C170 152 176 134 164 116 L154 64 Z" fill="#4FD190" stroke="#0B0B0B" stroke-width="5.5" stroke-linejoin="round"/>
-        <!-- Moss Texture Specks -->
         <path d="M108 110 Q116 106 120 114 M118 142 Q128 138 132 146 M112 174 Q122 170 126 178 M142 162 Q152 158 156 166" fill="none" stroke="#2F8E62" stroke-width="5" stroke-linecap="round"/>
-        <!-- Vertical Striped Wooden Mask -->
         <path d="M126 62 L152 68 L176 64 C180 86 168 112 150 122 C134 112 124 88 126 62 Z" fill="#8C6747" stroke="#0B0B0B" stroke-width="5" stroke-linejoin="round"/>
         <line x1="138" y1="66" x2="138" y2="112" stroke="#473221" stroke-width="3.5"/>
         <line x1="150" y1="68" x2="150" y2="120" stroke="#473221" stroke-width="3.5"/>
         <line x1="162" y1="66" x2="162" y2="112" stroke="#473221" stroke-width="3.5"/>
-        <!-- Glowing Cyan Mask Eyes -->
         <circle cx="141" cy="86" r="8.5" fill="#7BF2FF" stroke="#0B0B0B" stroke-width="3"/>
         <circle cx="141" cy="86" r="2.5" fill="#0B0B0B"/>
         <circle cx="163" cy="88" r="6" fill="#7BF2FF" stroke="#0B0B0B" stroke-width="3"/>
         <circle cx="163" cy="88" r="2" fill="#0B0B0B"/>
       </symbol>
 
-      <!-- 5. boss2.png: Abyssal Leviathan (Pale Ice-Cyan #B8F2F6, Crimson Eye Slit #8B1E2B) -->
+      <!-- 5. boss2.png: Abyssal Leviathan -->
       <symbol id="sprite-boss2-leviathan" viewBox="0 0 260 300">
-        <!-- Pale Ice-Cyan Serpentine Body & Dorsal Spines -->
         <path d="M62 24 C84 22 104 38 116 48 L136 30 L146 54 C174 64 198 92 198 118 C198 134 184 136 168 124 C154 114 142 114 138 126 L142 152 L202 166 C218 172 226 192 222 208 L212 192 L206 210 L198 188 L136 174 L132 194 L182 224 C194 234 194 252 184 262 L176 244 L168 260 L162 242 L114 206 C104 196 100 182 98 168 C74 170 60 188 68 208 C78 232 138 234 142 262 C146 286 94 282 96 294 C84 288 80 274 96 266 C116 256 76 244 54 224 C34 204 36 174 44 156 L22 156 L32 134 L18 122 L36 104 L24 86 L46 74 L36 42 L62 50 Z" fill="#B8F2F6" stroke="#0B0B0B" stroke-width="6.5" stroke-linejoin="round"/>
-        <!-- Glowing Crimson Visor/Eye Slit -->
         <path d="M132 62 C154 58 178 74 186 104 C172 94 152 78 132 76 Z" fill="#8B1E2B" stroke="#0B0B0B" stroke-width="6" stroke-linejoin="round"/>
       </symbol>
 
-      <!-- 6. boss3.png: Magma Golem (Charcoal-Brown Stone #3A2D2D, Blazing Amber-Orange Flame #E09132) -->
+      <!-- 6. boss3.png: Magma Golem -->
       <symbol id="sprite-boss3-golem" viewBox="0 0 260 320">
-        <!-- Head Crown Flame -->
         <path d="M126 78 C124 54 138 42 148 34 C146 22 142 12 150 8 C158 10 158 26 164 36 C172 34 176 26 178 36 C178 48 186 58 186 76 Z" fill="#E09132" stroke="#0B0B0B" stroke-width="6" stroke-linejoin="round"/>
-        <!-- Massive Rocky Charcoal-Brown Body -->
         <path d="M122 66 C84 74 46 88 30 124 C16 156 14 214 22 254 C30 272 58 272 68 258 L66 196 C74 184 86 186 92 200 L94 268 L76 304 C86 312 114 312 122 302 L126 254 L144 254 L142 302 C152 312 182 310 188 300 L166 276 L176 192 L198 204 L196 238 C184 246 184 262 198 268 C218 272 238 252 242 214 C246 172 236 116 204 88 C192 78 182 72 170 68 Z" fill="#3A2D2D" stroke="#0B0B0B" stroke-width="7" stroke-linejoin="round"/>
-        <!-- Golem Head & Glowing Amber Eyes -->
         <path d="M124 76 C122 104 136 126 162 128 C184 128 194 106 188 82 C176 74 162 72 148 78 Z" fill="#3A2D2D" stroke="#0B0B0B" stroke-width="6.5" stroke-linejoin="round"/>
         <circle cx="154" cy="92" r="3.5" fill="#E09132"/>
         <circle cx="176" cy="92" r="3.5" fill="#E09132"/>
         <path d="M152 114 Q166 104 178 114" fill="none" stroke="#0B0B0B" stroke-width="5" stroke-linecap="round"/>
-        <!-- Glowing Magma Core on Chest -->
         <polygon points="154,142 172,158 158,182 138,164" fill="#E09132" stroke="#0B0B0B" stroke-width="5.5" stroke-linejoin="round"/>
         <circle cx="154" cy="160" r="4" fill="#4A3B36"/>
-        <!-- Glowing Magma Core on Left Arm -->
         <polygon points="36,174 52,196 42,232 26,210" fill="#E09132" stroke="#0B0B0B" stroke-width="5.5" stroke-linejoin="round"/>
         <circle cx="38" cy="202" r="4.5" fill="#4A3B36"/>
       </symbol>
 
-      <!-- 7. boss4.png: Phantom Virtuoso (Hooded Violet Wraith #5A3E8C, Golden Cuffs & Amulet #D9A866) -->
+      <!-- 7. boss4.png: Phantom Virtuoso -->
       <symbol id="sprite-boss4-wraith" viewBox="0 0 260 300">
-        <!-- Swirling Violet Ghostly Body & Tail -->
         <path d="M150 12 C134 12 124 32 122 52 C96 58 80 82 76 112 L68 158 L44 152 C24 156 14 178 20 198 C28 212 46 212 58 202 L72 214 L84 198 L88 124 C92 142 92 168 96 188 C102 212 126 216 140 226 C152 234 142 248 122 248 C98 248 88 268 102 288 C110 296 122 292 124 282 C116 274 122 264 136 264 C162 264 172 234 156 212 C146 198 132 194 132 182 C132 166 156 156 168 134 L166 172 L188 224 C202 238 226 236 238 218 C246 202 238 182 222 176 L204 186 L192 156 L194 102 C194 78 180 62 168 54 C168 32 162 12 150 12 Z" fill="#5A3E8C" stroke="#0B0B0B" stroke-width="6.5" stroke-linejoin="round"/>
-        <!-- Pale Glowing Ghost Eyes -->
         <ellipse cx="142" cy="40" rx="5.5" ry="7.5" transform="rotate(-18 142 40)" fill="#E2F1FF" stroke="#0B0B0B" stroke-width="3"/>
         <ellipse cx="158" cy="42" rx="5.5" ry="7" transform="rotate(18 158 42)" fill="#E2F1FF" stroke="#0B0B0B" stroke-width="3"/>
-        <!-- Golden Necklace & Diamond Amulet -->
         <path d="M118 58 L138 96 L154 96 L172 72" fill="none" stroke="#D9A866" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
         <polygon points="146,84 162,102 146,120 130,102" fill="#D9A866" stroke="#0B0B0B" stroke-width="5" stroke-linejoin="round"/>
         <polygon points="146,92 154,102 146,112 138,102" fill="#461E6E"/>
-        <!-- Golden Wrist Cuffs -->
         <path d="M62 158 C74 156 86 164 88 176" fill="none" stroke="#D9A866" stroke-width="9" stroke-linecap="round"/>
         <path d="M168 174 C180 166 196 170 202 180" fill="none" stroke="#D9A866" stroke-width="9" stroke-linecap="round"/>
       </symbol>
 
-      <!-- 8. lucifer.png: Crimson Horned Devil (#B54434, Yellow Eyes, Pitchfork) -->
+      <!-- 8. lucifer.png: Crimson Horned Devil -->
       <symbol id="sprite-lucifer" viewBox="0 0 260 280">
-        <!-- Horns -->
         <path d="M142 48 C128 34 128 14 144 6 C146 18 148 28 158 34 Z" fill="#2A1812" stroke="#0B0B0B" stroke-width="5.5" stroke-linejoin="round"/>
         <path d="M196 44 C204 32 204 18 200 10 C210 18 214 32 208 46 Z" fill="#2A1812" stroke="#0B0B0B" stroke-width="5.5" stroke-linejoin="round"/>
-        <!-- Crimson Devil Body, Tail & Legs -->
         <path d="M148 44 C136 52 134 66 122 72 C132 78 142 78 148 84 L124 102 L94 142 C88 152 98 162 114 158 L134 148 L134 182 L104 208 L96 244 L76 254 L108 254 L116 218 L136 204 L132 232 L64 246 L94 252 L144 238 L166 204 L178 248 L206 250 L192 238 L188 192 L168 174 L170 124 L194 152 L192 182 L206 182 L208 144 L182 104 C194 104 204 96 206 84 L216 80 L208 68 C210 52 198 34 176 34 C162 34 152 38 148 44 Z" fill="#B54434" stroke="#0B0B0B" stroke-width="6" stroke-linejoin="round"/>
-        <!-- Dark Brown Loincloth -->
         <path d="M132 168 L168 182 L156 246 L142 222 L134 196 Z" fill="#4A2E20" stroke="#0B0B0B" stroke-width="5" stroke-linejoin="round"/>
-        <!-- Glowing Yellow Eyes & Grimacing Mouth -->
         <circle cx="176" cy="64" r="7.5" fill="#F7EE4A" stroke="#0B0B0B" stroke-width="4"/>
         <circle cx="198" cy="64" r="6.5" fill="#F7EE4A" stroke="#0B0B0B" stroke-width="4"/>
         <rect x="182" y="82" width="18" height="12" rx="3" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="4"/>
         <line x1="182" y1="88" x2="200" y2="88" stroke="#0B0B0B" stroke-width="2.5"/>
-        <!-- Three-Pronged Pitchfork -->
         <line x1="66" y1="112" x2="246" y2="234" stroke="#7A6A60" stroke-width="8" stroke-linecap="round"/>
         <line x1="66" y1="112" x2="246" y2="234" stroke="#0B0B0B" stroke-width="3" stroke-linecap="round"/>
         <path d="M22 98 C34 118 52 122 68 112 C78 96 72 78 52 72 L30 70 C48 78 56 88 54 98 L36 86 Z" fill="#7A6A60" stroke="#0B0B0B" stroke-width="5" stroke-linejoin="round"/>
@@ -341,7 +291,6 @@
       
       <!-- Brand / 404 GAMESTUDIO + El Maestro Lockup -->
       <a href="#hero" class="flex items-center gap-3 group shrink-0">
-        <!-- 404 GAMESTUDIO Logo -->
         <div class="flex flex-col items-center justify-center bg-parchment text-obsidian px-2.5 py-1 rounded-lg shadow-md border border-black/25 group-hover:scale-105 transition-transform">
           <div class="font-studio font-bold text-base leading-none tracking-tighter flex items-center">
             <span>4</span>
@@ -353,7 +302,6 @@
 
         <div class="h-6 w-[1px] bg-white/15 hidden sm:block"></div>
 
-        <!-- El Maestro Title -->
         <div class="hidden sm:flex items-center gap-1">
           <span class="font-script text-2xl text-parchment tracking-wide group-hover:text-batonGold transition-colors">El Maestro</span>
           <svg class="w-4 h-4 text-crimson -rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
@@ -362,8 +310,8 @@
         </div>
       </a>
 
-      <!-- LIVE CLOVER-HEART HUD WIDGET (heartMeatoven.png) -->
-      <div class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-velvet border border-white/10 shadow-inner" title="Van Meatoven Vitality HUD (heartMeatoven)">
+      <!-- LIVE CLOVER-HEART HUD WIDGET -->
+      <div class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-velvet border border-white/10 shadow-inner" title="Van Meatoven Vitality HUD">
         <span class="text-[10px] font-mono uppercase tracking-widest text-parchment/55 mr-1">Van Meatoven</span>
         <div id="hud-hearts-container" class="flex items-center gap-1">
           <svg class="w-6 h-6 hud-heart transition-all duration-300 heart-beat"><use href="#sprite-heart-meatoven"/></svg>
@@ -404,7 +352,6 @@
 
   <!-- =========================================================
        1. MULTI-LAYER PARALLAX HERO SECTION
-       Features Logo Lockup + Protagonist Sprite + Ability Notes
   ========================================================= -->
   <section id="hero" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden pt-24 pb-16">
     
@@ -569,10 +516,10 @@
           <div class="hidden md:block absolute top-0 bottom-0 left-0 w-10 lg:w-14 velvet-curtain-left z-30 pointer-events-none border-r border-batonGold/25 shadow-2xl"></div>
           <div class="hidden md:block absolute top-0 bottom-0 right-0 w-10 lg:w-14 velvet-curtain-right z-30 pointer-events-none border-l border-batonGold/25 shadow-2xl"></div>
 
-          <!-- 1) Native HTML5 Video Player (Plays trailer1.mp4, trailer2.mp4, trailer3.mp4) -->
-          <video id="cinemaVideo" class="w-full h-full object-contain bg-black z-20 relative" src="trailer1.mp4" poster="gameCover.jpeg" preload="auto" controls playsinline></video>
+          <!-- 1) Native HTML5 Video Player (Plays Trailer1.mp4, Trailer2.mp4, Trailer3.mp4) -->
+          <video id="cinemaVideo" class="w-full h-full object-contain bg-black z-20 relative" src="Trailer1.mp4" poster="gameCover.jpeg" preload="auto" controls playsinline></video>
 
-          <!-- Big Center Direct-Click Play Overlay (Guarantees browser unlocks video playback on click) -->
+          <!-- Big Center Direct-Click Play Overlay -->
           <button id="big-play-overlay" type="button" aria-label="Play Trailer" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/35 hover:bg-black/20 transition-all cursor-pointer group">
             <span class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-crimson/95 group-hover:bg-batonGold text-parchment group-hover:text-obsidian flex items-center justify-center shadow-[0_0_50px_rgba(200,62,55,0.65)] transition-all transform group-hover:scale-110">
               <svg class="w-9 h-9 sm:w-11 sm:h-11 fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -582,10 +529,10 @@
             </span>
           </button>
 
-          <!-- Video Diagnostic / Fallback Banner (Shows only if file missing or unsupported codec) -->
+          <!-- Video Diagnostic / Fallback Banner -->
           <div id="video-error-banner" class="hidden absolute bottom-14 left-1/2 -translate-x-1/2 z-30 max-w-lg w-[90%] p-4 rounded-2xl bg-obsidian/95 border border-crimson text-center shadow-2xl">
             <p id="video-error-text" class="text-xs sm:text-sm text-parchment font-medium"></p>
-            <a id="video-direct-link" href="trailer1.mp4" target="_blank" rel="noopener" class="inline-block mt-2.5 px-4 py-1.5 rounded-lg bg-crimson text-parchment text-xs font-bold hover:bg-[#b0322c] transition-colors">
+            <a id="video-direct-link" href="Trailer1.mp4" target="_blank" rel="noopener" class="inline-block mt-2.5 px-4 py-1.5 rounded-lg bg-crimson text-parchment text-xs font-bold hover:bg-[#b0322c] transition-colors">
               Open Video File Directly ↗
             </a>
           </div>
@@ -607,7 +554,7 @@
 
       <!-- Clean Visual Thumbnail Strip: 3 Trailers + 6 Key Art Slides -->
       <div class="reveal-up mt-6 space-y-4">
-        <!-- Trailers Row (trailer1.mp4, trailer2.mp4, trailer3.mp4) -->
+        <!-- Trailers Row (Trailer1.mp4, Trailer2.mp4, Trailer3.mp4) -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <button data-type="video" data-index="0" class="media-thumb active group relative aspect-video rounded-2xl overflow-hidden bg-black border-2 border-batonGold shadow-lg transition-all">
             <img src="gameCover.jpeg" alt="Trailer 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -668,9 +615,6 @@
 
   <!-- =========================================================
        3. FOUR SACRED NOTES & CLOVER HEART HUD INTERACTIVE STAGE
-       Features: Van Meatoven (Meatoven_source_cleaned_cuffs_filled),
-       heartMeatoven, NoteProjectile1 (Green), DoubleJump2 (Yellow),
-       ExplosiveNote3 (Royal Blue), Dash4 (Grey)
   ========================================================= -->
   <section id="abilities" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
     <div class="max-w-7xl mx-auto">
@@ -692,7 +636,7 @@
         <!-- Left Interactive Practice Podium (5 Cols) -->
         <div class="lg:col-span-5 rounded-3xl p-6 sm:p-8 bg-gradient-to-b from-velvet to-obsidian border border-white/15 flex flex-col justify-between relative overflow-hidden shadow-2xl">
           
-          <!-- Top Vitality Bar (heartMeatoven.png) -->
+          <!-- Top Vitality Bar -->
           <div class="flex items-center justify-between pb-4 border-b border-white/10">
             <div>
               <span class="text-[10px] font-mono uppercase tracking-widest text-heartCoral font-bold block">Van Meatoven Vitality</span>
@@ -719,7 +663,6 @@
 
           <!-- Center Stage Arena where Van Meatoven performs all 4 Sacred Notes -->
           <div id="practice-arena" class="relative h-72 rounded-2xl bg-[#09080D] border border-white/10 flex items-end justify-center pb-5 overflow-hidden">
-            <!-- Musical Staff Lines in Background -->
             <div class="absolute inset-x-0 top-1/3 space-y-3 opacity-15 pointer-events-none">
               <div class="h-[1px] bg-batonGold w-full"></div>
               <div class="h-[1px] bg-batonGold w-full"></div>
@@ -727,12 +670,10 @@
               <div class="h-[1px] bg-batonGold w-full"></div>
             </div>
 
-            <!-- Van Meatoven Performer Sprite -->
             <div id="podium-maestro-actor" class="relative z-10 w-36 sm:w-40 ink-sprite-shadow transition-transform">
               <svg class="w-full h-auto"><use href="#sprite-protagonist-maestro"/></svg>
             </div>
 
-            <!-- Action Readout Pill -->
             <div id="podium-action-pill" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/10 text-[11px] font-mono text-parchment/85">
               VAN MEATOVEN • READY
             </div>
@@ -746,7 +687,7 @@
         <!-- Right 4 Sacred Note Cards Grid (7 Cols, 2x2 Clean Grid) -->
         <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
           
-          <!-- SACRED NOTE 1: NoteProjectile1.png (Neon Green #4CE600) -->
+          <!-- SACRED NOTE 1: Note Projectile -->
           <button data-ability="projectile" data-key="1" class="ability-card group text-left p-5 rounded-3xl bg-velvet border-2 border-noteGreen/35 hover:border-noteGreen transition-all hover:bg-[#191726] flex flex-col justify-between shadow-xl">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
@@ -767,7 +708,7 @@
             </div>
           </button>
 
-          <!-- SACRED NOTE 2: DoubleJump2.png (Golden Yellow #F5D800) -->
+          <!-- SACRED NOTE 2: Double Jump -->
           <button data-ability="jump" data-key="2" class="ability-card group text-left p-5 rounded-3xl bg-velvet border-2 border-noteYellow/35 hover:border-noteYellow transition-all hover:bg-[#191726] flex flex-col justify-between shadow-xl">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
@@ -788,7 +729,7 @@
             </div>
           </button>
 
-          <!-- SACRED NOTE 3: ExplosiveNote3.png (Royal Blue #2136B5) -->
+          <!-- SACRED NOTE 3: Explosive Note -->
           <button data-ability="explosive" data-key="3" class="ability-card group text-left p-5 rounded-3xl bg-velvet border-2 border-noteBlue/65 hover:border-blue-400 transition-all hover:bg-[#191726] flex flex-col justify-between shadow-xl">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
@@ -809,7 +750,7 @@
             </div>
           </button>
 
-          <!-- SACRED NOTE 4: Dash4.png (Slate Grey #5C5E5B) -->
+          <!-- SACRED NOTE 4: Shadow Dash -->
           <button data-ability="dash" data-key="4" class="ability-card group text-left p-5 rounded-3xl bg-velvet border-2 border-noteGrey/60 hover:border-parchment/80 transition-all hover:bg-[#191726] flex flex-col justify-between shadow-xl">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
@@ -837,7 +778,6 @@
 
   <!-- =========================================================
        4. THE FOUR GUARDIANS — BOSS ROSTER & REALM SHOWCASE
-       Features boss1.png, boss2.png, boss3.png, boss4.png
   ========================================================= -->
   <section id="boss-roster" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-[#0D0B14]">
     <div class="max-w-7xl mx-auto">
@@ -893,10 +833,8 @@
         
         <!-- Left Sprite & Atmospheric Arena Stage (6 Cols) -->
         <div class="lg:col-span-6 relative rounded-2xl overflow-hidden bg-[#090B0E] border border-white/10 min-h-[340px] sm:min-h-[400px] flex items-center justify-center p-6">
-          <!-- Dynamic Arena Radial Glow -->
           <div id="boss-arena-glow" class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(79,209,144,0.28)_0%,_transparent_70%)] transition-all duration-500"></div>
           
-          <!-- Hand-Drawn Boss Sprite Display -->
           <div class="relative z-10 w-56 sm:w-64 animate-float-slow ink-sprite-shadow">
             <svg id="boss-spotlight-svg" class="w-full h-auto"><use href="#sprite-boss1-forest"/></svg>
           </div>
@@ -923,7 +861,6 @@
             Cloaked in living seafoam moss and crowned with towering stag antlers, this ancient woodland spirit wears a vertically striped wooden mask with piercing cyan eyes. It summons thorned root-arpeggios across the forest floor.
           </p>
 
-          <!-- Weak Point & Signature Attack Box -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div class="p-4 rounded-2xl bg-black/30 border border-white/10">
               <div class="text-[11px] font-mono uppercase tracking-wider text-parchment/50 mb-1">Signature Dissonance</div>
@@ -948,11 +885,10 @@
   </section>
 
   <!-- =========================================================
-       5. THE GRAND FINALE — LUCIFER, LORD OF DISSONANCE (lucifer.png)
+       5. THE GRAND FINALE — LUCIFER, LORD OF DISSONANCE
   ========================================================= -->
   <section id="finale" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-crimson/25 bg-gradient-to-b from-[#150B0E] via-[#0E090D] to-obsidian overflow-hidden">
     
-    <!-- Crimson Hellfire Ambient Glow -->
     <div data-parallax-speed="-0.1" class="parallax-layer absolute right-0 top-10 w-[520px] h-[520px] rounded-full bg-crimson/20 blur-[140px] pointer-events-none"></div>
 
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -991,11 +927,10 @@
         </div>
       </div>
 
-      <!-- Right Hand-Drawn Lucifer Sprite Showcase (lucifer.png) (5 Cols) -->
+      <!-- Right Hand-Drawn Lucifer Sprite Showcase (5 Cols) -->
       <div class="reveal-up lg:col-span-5 flex flex-col items-center">
         <div class="relative w-full max-w-sm rounded-3xl p-8 bg-gradient-to-b from-[#241114] to-obsidian border-2 border-crimson/45 shadow-[0_20px_70px_rgba(200,62,55,0.28)] flex flex-col items-center text-center">
           
-          <!-- Lucifer Hand-Drawn Sprite -->
           <div class="w-56 sm:w-64 animate-float-slow ink-sprite-shadow mb-4">
             <svg class="w-full h-auto"><use href="#sprite-lucifer"/></svg>
           </div>
@@ -1124,12 +1059,12 @@
       document.querySelectorAll('.reveal-up').forEach((el) => revealObserver.observe(el));
 
       /* -------------------------------------------------------
-         3. GRAND CINEMA SCREEN — LOCAL TRAILERS & PURE IMAGE SLIDES
+         3. GRAND CINEMA SCREEN — TRAILERS & PURE IMAGE SLIDES
       ------------------------------------------------------- */
       const TRAILER_LIST = [
-        { src: 'trailer1.mp4', poster: 'gameCover.jpeg', accent: '#D4A853' },
-        { src: 'trailer2.mp4', poster: '1.jpeg', accent: '#E09132' },
-        { src: 'trailer3.mp4', poster: '2.jpeg', accent: '#C83E37' }
+        { src: 'Trailer1.mp4', fallback: 'trailer1.mp4', poster: 'gameCover.jpeg', accent: '#D4A853' },
+        { src: 'Trailer2.mp4', fallback: 'trailer2.mp4', poster: '1.jpeg', accent: '#E09132' },
+        { src: 'Trailer3.mp4', fallback: 'trailer3.mp4', poster: '2.jpeg', accent: '#C83E37' }
       ];
 
       const IMAGE_SLIDES = [
@@ -1145,6 +1080,7 @@
       let currentVideoIdx = 0;
       let currentImageIdx = 0;
       let activeVisualizerColor = '#D4A853';
+      let triedFallback = false;
 
       const videoPlayer = document.getElementById('cinemaVideo');
       const bigPlayOverlay = document.getElementById('big-play-overlay');
@@ -1158,7 +1094,6 @@
       const modeGalleryBtn = document.getElementById('mode-gallery-btn');
       const mediaThumbs = document.querySelectorAll('.media-thumb');
 
-      // Direct-click handler on big play overlay so browsers always allow playback
       bigPlayOverlay.addEventListener('click', () => {
         bigPlayOverlay.classList.add('hidden');
         videoPlayer.play().catch((err) => {
@@ -1180,11 +1115,21 @@
       });
 
       videoPlayer.addEventListener('error', () => {
-        const currentFile = TRAILER_LIST[currentVideoIdx].src;
+        const item = TRAILER_LIST[currentVideoIdx];
+        if (!triedFallback && item.fallback) {
+          triedFallback = true;
+          videoPlayer.src = item.fallback;
+          videoDirectLink.href = item.fallback;
+          videoPlayer.load();
+          videoPlayer.play().catch(() => {
+            bigPlayOverlay.classList.remove('hidden');
+          });
+          return;
+        }
         bigPlayOverlay.classList.add('hidden');
         videoErrorBanner.classList.remove('hidden');
-        videoDirectLink.href = currentFile;
-        videoErrorText.textContent = `Could not play "${currentFile}". Check that "${currentFile}" is uploaded to https://github.com/o6x9/el-maestro-web in lowercase and encoded as H.264 MP4.`;
+        videoDirectLink.href = item.src;
+        videoErrorText.textContent = `Could not play "${item.src}". Check that "${item.src}" is uploaded to your GitHub repo root and encoded as H.264 MP4.`;
       });
 
       function updateThumbHighlights() {
@@ -1217,6 +1162,7 @@
 
       function showTrailer(index, autoPlay = true) {
         activeMode = 'video';
+        triedFallback = false;
         currentVideoIdx = (index + TRAILER_LIST.length) % TRAILER_LIST.length;
         const item = TRAILER_LIST[currentVideoIdx];
         activeVisualizerColor = item.accent;
@@ -1305,12 +1251,10 @@
         });
       });
 
-      // Auto-advance to next trailer when a trailer finishes playing
       videoPlayer.addEventListener('ended', () => {
         showTrailer(currentVideoIdx + 1, true);
       });
 
-      // Initialize on Trailer 01 ready to play
       updateThumbHighlights();
 
       /* -------------------------------------------------------
@@ -1376,7 +1320,6 @@
         setTimeout(() => wrapper.remove(), 1250);
       }
 
-      // Protagonist Interactive Ability Performer
       const podiumActor = document.getElementById('podium-maestro-actor');
       const heroActor = document.getElementById('hero-protagonist-sprite');
       const practiceArena = document.getElementById('practice-arena');
@@ -1388,7 +1331,6 @@
           actionPill.textContent = '♪ SACRED NOTE I: GREEN PROJECTILE';
           actionPill.style.color = '#4CE600';
 
-          // Fire an actual green eighth-note sprite across the practice arena!
           const proj = document.createElement('div');
           proj.className = 'absolute bottom-24 left-1/2 z-20 text-noteGreen transition-all duration-500 ease-out';
           proj.innerHTML = '<svg class="w-10 h-12"><use href="#sprite-eighth-note-shape"/></svg>';
@@ -1410,18 +1352,15 @@
             el.classList.add('do-hop');
           });
         } else if (type === 'explosive') {
-          // Deep sub-bass boom + royal-blue shockwave detonation!
           playSynthTone(110.00, '#2136B5', 'sawtooth');
           setTimeout(() => playSynthTone(146.83, '#3B82F6', 'triangle'), 70);
           actionPill.textContent = '♪ SACRED NOTE III: BLUE EXPLOSIVE DETONATION!';
           actionPill.style.color = '#60A5FA';
 
-          // Screen shake on practice arena
           practiceArena.classList.remove('do-shake');
           void practiceArena.offsetWidth;
           practiceArena.classList.add('do-shake');
 
-          // Launch royal-blue explosive note & detonate radial shockwave ring
           const bombNote = document.createElement('div');
           bombNote.className = 'absolute bottom-24 left-1/2 z-20 text-noteBlue transition-all duration-300 ease-out';
           bombNote.innerHTML = '<svg class="w-11 h-13"><use href="#sprite-eighth-note-shape"/></svg>';
@@ -1464,7 +1403,6 @@
         if (e.key === '4') triggerAbilityDemo('dash');
       });
 
-      // Clover Heart Vitality Interactive Demo
       let currentHearts = 5;
       const hudHearts = document.querySelectorAll('.hud-heart');
       const podiumHearts = document.querySelectorAll('.podium-heart');
@@ -1509,7 +1447,7 @@
       });
 
       /* -------------------------------------------------------
-         6. FOUR GUARDIANS BOSS ROSTER SWITCHER
+         5. FOUR GUARDIANS BOSS ROSTER SWITCHER
       ------------------------------------------------------- */
       const bosses = [
         {
@@ -1619,7 +1557,7 @@
       });
 
       /* -------------------------------------------------------
-         7. WISHLIST FORM SUBMISSION
+         6. WISHLIST FORM SUBMISSION
       ------------------------------------------------------- */
       const wishlistForm = document.getElementById('wishlist-form');
       const wishlistFeedback = document.getElementById('wishlist-feedback');
